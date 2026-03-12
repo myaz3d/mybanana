@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Nano Banana Prompt Generator</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="background-effects">
+        <div class="glow blob-1"></div>
+        <div class="glow blob-2"></div>
+        <div class="glow blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1><i class="fa-solid fa-wand-magic-sparkles"></i> Nano Banana Promptizer</h1>
+            <p>Upload a face, an environment, and a vibe. We'll craft the perfect generative AI prompt.</p>
+        </header>
+
+        <section class="api-setup card glass">
+            <div class="input-group">
+                <i class="fa-solid fa-key icon"></i>
+                <input type="password" id="geminiApiKey" placeholder="Enter Google Gemini API Key (Optional)">
+                <span class="tooltip-trigger" title="If provided, we'll use Gemini 1.5 Flash to analyze the images. Otherwise, we'll generate a structured mock prompt.">
+                    <i class="fa-regular fa-circle-question"></i>
+                </span>
+            </div>
+        </section>
+
+        <main class="upload-container">
+            <!-- Face Upload -->
+            <div class="upload-box card glass" id="drop-zone-face">
+                <div class="box-header">
+                    <h3><i class="fa-solid fa-user-astronaut text-gradient"></i> Subject Face</h3>
+                    <p>The main character</p>
+                </div>
+                <div class="upload-area">
+                    <input type="file" id="input-face" accept="image/*" hidden>
+                    <label for="input-face" class="upload-label">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span>Drag & Drop or <b>Click to Browse</b></span>
+                    </label>
+                    <div class="preview-container" id="preview-face" style="display: none;">
+                        <img src="" alt="Face Preview">
+                        <button class="remove-btn" onclick="removeImage('face')"><i class="fa-solid fa-times"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Environment Upload -->
+            <div class="upload-box card glass" id="drop-zone-environment">
+                <div class="box-header">
+                    <h3><i class="fa-solid fa-mountain-sun text-gradient"></i> Environment</h3>
+                    <p>Where it takes place</p>
+                </div>
+                <div class="upload-area">
+                    <input type="file" id="input-environment" accept="image/*" hidden>
+                    <label for="input-environment" class="upload-label">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span>Drag & Drop or <b>Click to Browse</b></span>
+                    </label>
+                    <div class="preview-container" id="preview-environment" style="display: none;">
+                        <img src="" alt="Environment Preview">
+                        <button class="remove-btn" onclick="removeImage('environment')"><i class="fa-solid fa-times"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vibe Upload -->
+            <div class="upload-box card glass" id="drop-zone-vibe">
+                <div class="box-header">
+                    <h3><i class="fa-solid fa-masks-theater text-gradient"></i> Overall Vibe</h3>
+                    <p>Colors, style, mood</p>
+                </div>
+                <div class="upload-area">
+                    <input type="file" id="input-vibe" accept="image/*" hidden>
+                    <label for="input-vibe" class="upload-label">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span>Drag & Drop or <b>Click to Browse</b></span>
+                    </label>
+                    <div class="preview-container" id="preview-vibe" style="display: none;">
+                        <img src="" alt="Vibe Preview">
+                        <button class="remove-btn" onclick="removeImage('vibe')"><i class="fa-solid fa-times"></i></button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div class="actions">
+            <button id="generateBtn" class="primary-btn" disabled>
+                <span class="btn-text">Generate Image Prompt</span>
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <div class="loader" style="display: none;"></div>
+            </button>
+        </div>
+
+        <section class="result-section card glass" id="resultCard" style="display: none;">
+            <div class="result-header">
+                <h3>Your Generated Prompt</h3>
+                <button class="icon-btn" id="copyBtn" title="Copy to clipboard">
+                    <i class="fa-regular fa-copy"></i>
+                </button>
+            </div>
+            <div class="result-content">
+                <p id="promptOutput" class="typing-effect"></p>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Google Generative AI SDK (CDN) -->
+    <script type="importmap">
+      {
+        "imports": {
+          "@google/generative-ai": "https://esm.run/@google/generative-ai"
+        }
+      }
+    </script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
