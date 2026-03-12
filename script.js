@@ -172,7 +172,7 @@ async function fileToGenerativePart(file) {
 
 async function generateWithGeminiAPI(apiKey) {
     const genAI = new GoogleGenerativeAI(apiKey);
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+    const model = genAI.getGenerativeModel({ model: "gemini-1.5-pro" });
 
     const promptText = `
     You are an expert AI image prompt engineer. I am providing you with 3 images:
